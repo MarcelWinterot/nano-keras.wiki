@@ -1,7 +1,5 @@
 # Documentation of the nano-keras library
 
-### It is also filled with notes about each element implemented
-
 ## Overview
 
 ### [Layers](#Layers)
