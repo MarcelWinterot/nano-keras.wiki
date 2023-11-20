@@ -2,6 +2,8 @@
 
 ## Overview
 
+### [Models](#Models)
+
 ### [Layers](#Layers)
 
 ### [Optimizers](#Optimizers)
@@ -11,6 +13,127 @@
 ### [Activation functions](#Activation-functions)
 
 ### [Weight regulizers](#Weight-regulizers)
+
+## Models
+
+#### In this section we'll cover the main part of nano-keras, the models available.
+
+#### Currently there is only 1 available and that being the NN class available at 
+
+```from nano_keras.models import NN```
+
+#### The design and functionality of it is very simmilar to that of keras.models.Sequential as it also allows the user to stack layers on top of each other
+
+#### Now with that out of the way let's get straight to what the NN class allows the user to do
+
+#### Functions available:
+
+##### [__init__](#NN.__init__())
+
+##### [add](#NN.add())
+
+##### [summary](#NN.summary())
+
+##### [compile](#NN.compile())
+
+##### [feed forward](#NN.feed_forward())
+
+##### [backpropagate](#NN.backpropagate())
+
+##### [train](#NN.train())
+
+##### [evaluate](#NN.evaluate())
+
+##### [save](#NN.save())
+
+##### [load](#NN.load())
+
+### NN.__init__()
+
+#### NN.__init__ is the initalizer for the NN class used to create an instance of it
+
+#### Usage example:
+
+```py
+from nano_keras.models import NN
+
+model = NN()
+```
+
+#### Paramteres the function takes:
+
+##### name (str): Name of the model. Defaults to NN
+
+***
+
+### NN.add()
+
+#### NN.add() adds another layer to the model. It stacks them on top of each other as I haven't implemented anything other yet.
+
+#### Note that the first layer has to be an [Input](#Input) layer
+
+#### Usage example:
+
+```py
+from nano_keras.models import NN
+from nano_keras.layers import Input, Dense
+
+model = NN()
+
+model.add(Input(5))
+model.add(Dense(25, "relu"))
+# You can add as many layers as you want
+```
+
+#### Parameters the function takes:
+
+##### Layer (Layer): Instance of the layer you wish to add with all the required paramters set
+
+***
+
+### NN.summary()
+
+#### NN.summary() is used to print out the model's architecture with all the output shapes, number of parameters and the name of the model
+
+#### Usage example:
+
+```py
+from nano_keras.models import NN
+from nano_keras.layers import Input, Dense
+
+model = NN()
+model.add(Input(5))
+model.add(Dense(25, "relu", name="Hidden layer"))
+model.add(Dense(5, "relu", name="Output layer"))
+
+model.compile() # Used to compile the model and generate the weights. It is explained in the further part of the documentation
+
+model.summary()
+
+"""
+It prints out the following:
+
+Model: NN
+_________________________________________________________________
+Layer (type)                Output Shape              Param #
+=================================================================
+Input (Input)                (None, 5)                 0
+
+Hidden layer (Dense)         (None, 25)                150
+
+Output layer (Dense)         (None, 5)                 130
+
+=================================================================
+Total params: 280 (2.188 kb)
+_________________________________________________________________
+"""
+```
+
+#### Paramteres the function takes:
+
+##### line_length (int): How long do you want the lines to be. Defaults to 65
+
+***
 
 ## Layers
 
