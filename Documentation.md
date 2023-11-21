@@ -30,6 +30,8 @@
 
 ##### [__init__](#NN.__init__())
 
+##### [get_weights](#NN.get_weights())
+
 ##### [add](#NN.add())
 
 ##### [summary](#NN.summary())
@@ -47,6 +49,8 @@
 ##### [save](#NN.save())
 
 ##### [load](#NN.load())
+
+***
 
 ### NN.__init__()
 
@@ -66,6 +70,14 @@ model = NN()
 
 ***
 
+### NN.get_weights()
+
+#### NN.get_weights() returns the weights of the model
+
+#### I'll update it later
+
+***
+
 ### NN.add()
 
 #### NN.add() adds another layer to the model. It stacks them on top of each other as I haven't implemented anything other yet.
@@ -78,10 +90,10 @@ model = NN()
 from nano_keras.models import NN
 from nano_keras.layers import Input, Dense
 
-model = NN()
+model = NN() # Creating the instance of NN class
 
-model.add(Input(5))
-model.add(Dense(25, "relu"))
+model.add(Input(5)) # Adding the Input layer. **It has to be the first element** as currently it's the only one with input_shape parameter
+model.add(Dense(25, "relu")) # Adding the first layer
 # You can add as many layers as you want
 ```
 
@@ -101,14 +113,14 @@ model.add(Dense(25, "relu"))
 from nano_keras.models import NN
 from nano_keras.layers import Input, Dense
 
-model = NN()
-model.add(Input(5))
-model.add(Dense(25, "relu", name="Hidden layer"))
-model.add(Dense(5, "relu", name="Output layer"))
+model = NN() # Creating the instance of NN class
+model.add(Input(5)) # Adding the input layer, it is required as none of the other layers have the input_shape parameter
+model.add(Dense(25, "relu", name="Hidden layer")) # Adding the first hidden layer
+model.add(Dense(5, "relu", name="Output layer")) # Adding the output layer
 
 model.compile() # Used to compile the model and generate the weights. It is explained in the further part of the documentation
 
-model.summary()
+model.summary() # Calling the NN.summary() function with default parameters
 
 """
 It prints out the following:
@@ -132,6 +144,83 @@ _________________________________________________________________
 #### Paramteres the function takes:
 
 ##### line_length (int): How long do you want the lines to be. Defaults to 65
+
+***
+
+### NN.feed_forward()
+
+#### NN.feed_forward() is the implemenetation of the feed forward algorithm on the whole network
+
+#### Feed forward algorithm takes in input data and passes it to later layers which calculate the output based on the data
+
+#### The output data is then passed to the next layer and that continues up until the last layer - the output layer
+
+#### In nano-keras it simply calls the subsequent layers feed_forward function
+
+#### Usage example:
+
+```py
+from nano_keras.models import NN
+from nano_keras.layers import Input, Dense
+import numpy as np
+
+x = np.random.randn(25) # Initalizing some random values using the normal distribution in the shape of (25,)
+
+model = NN() # Creating the instance of NN class
+model.add(Input(25)) # Adding the input layer, it is required as none of the other layers have the input_shape parameter
+model.add(Dense(25, "relu")) # Adding the first hidden layer
+model.add(Dense(5, "relu")) # Adding the second hidden layer
+model.add(Dense(1, "relu")) # Adding the output layer
+
+model.compile() # Compiling the model. Will be explained later in the documentation
+
+model.feed_forward(x) # Calling the feed forward function with x as it's data
+```
+
+#### Paramteres the function takes:
+
+##### X (np.ndarray): X dataset on which we want the model to compute an output
+
+##### is_training (bool): Paramter to specify whether we are in the training loop or no. It changes the behaviour of a few layers, as for example: Dropout layer doesn't drop connections when it's set to False
+
+***
+
+### NN.backpropagate()
+
+#### NN.backpropagate() implemenents the backpropgation algorithm in nano-keras.
+
+#### Backpropagation is used to update the weights of the model based on the error it had during feed_forward
+
+#### Similarly to NN.feed_forward we also call the backpropagation function of each layer during the training, the only difference is that we go from back to the front
+
+#### Usage example:
+
+```py
+from nano_keras.models import NN
+from nano_keras.layers import Input, Dense
+import numpy as np
+
+X = np.random.randn(25, 5)  # We have 25 elements each with 5 inputs
+y = np.zeros((25, 1))
+
+model = NN()  # Creating the instance of NN class
+# Adding the input layer, it is required as none of the other layers have the input_shape parameter
+model.add(Input(5))
+model.add(Dense(1, "relu", name="Output layer"))  # Adding the output layer
+
+model.compile()  # Used to compile the model and generate the weights. It is explained in the further part of the documentation
+
+# Calling the get_weights method as I want to see if the backpropagation updated the weights
+previous_weights = model.get_weights()
+
+model.backpropagate(X, y, 2, 1)  # Calling the backpropagation
+
+# Calling get_weights to get the current weights
+new_weights = model.get_weights()
+
+# Checking if the weights are the same, they aren't meaning they have changed and our backpropagation works
+print(np.array_equal(previous_weights, new_weights))
+```
 
 ***
 
