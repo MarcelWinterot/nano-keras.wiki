@@ -4,7 +4,7 @@
 
 ### [Models](#Models)
 
-### [Layers](#Layers)
+### [Layers](#Layers-1)
 
 ### [Optimizers](#Optimizers)
 
@@ -475,6 +475,49 @@ model.load("./saved_model.npy")
 
 ***
 
+#### But before diving into the layers, let me explain what function does each layer class have
+
+### Functions of each layer class
+
+#### __init__()
+
+##### Initalizes the layer using given paramters. Varies depending on the layer
+
+#### output_shape()
+
+##### Computes the output shape of the model. It's parameters are: 
+
+###### layers[list] - list of all the layers
+###### current_layer_index[int] - what layer are we currently on
+
+***
+
+#### __repr__()
+
+##### Overwrites the print statement, so that it has a good looking print
+
+***
+
+#### __call__()
+
+##### Call function (feed forward) for the layer. It's parameters are: 
+
+###### X[np.ndarray] - x dataset on which we want to predict
+###### is_training[bool] - specifies if we are in the training loop or no
+
+***
+
+#### backpropagate()
+
+##### Backpropgation algorithm for each layer. It's parameters are: 
+
+###### gradient[np.ndarray] - input gradient to the layer
+###### optimizer[Optimizer | list[Optimizer]] - optimizer the layer should use to update the models parameters
+
+#### And now let's move onto the layers
+
+***
+
 ### Input
 
 #### The simplest layer we will cover in here, but one of the most important if not the most important
@@ -489,8 +532,8 @@ model.load("./saved_model.npy")
 from nano_keras.models import NN
 from nano_keras.layers import Input
 
-model = NN()
-model.add(Input(input_shape = (28, 28, 1)))
+model = NN() # Creating the model
+model.add(Input(input_shape = (28, 28, 1))) # Adding the Input layer with input shape of (28, 28, 1)
 ```
 
 #### Paramaters the layer takes:
@@ -513,9 +556,9 @@ model.add(Input(input_shape = (28, 28, 1)))
 from nano_keras.models import NN
 from nao_keras.layers import Dense, Input
 
-model = NN()
-model.add(Input(input_shape=5))
-model.add(Dense(units=5, activation="relu"))
+model = NN() # Creating the model
+model.add(Input(input_shape=5)) # Adding the Input layer with input shape of (5,)
+model.add(Dense(units=5, activation="relu")) # Adding the Dense layer with 5 neurons and relu activation function, all the other paramters have default values
 ```
 
 #### Paramaters the layer takes:
@@ -546,8 +589,9 @@ model.add(Dense(units=5, activation="relu"))
 from nano_keras.models import NN
 from nano_keras.layers import Input, Dropout
 
-model = NN()
-model.add(Input(input_shape=5))
+model = NN() # Creating the model
+model.add(Input(input_shape=5)) # Adding the input layer with shape of (5,)
+# Adding the Dropout layer with 5 neurons and relu activation function, and dropout_rate = 0.2 ,all the other paramters have default values
 model.add(Dropout(units=25, activation="relu", dropout_rate = 0.2))
 ```
 
@@ -579,10 +623,10 @@ model.add(Dropout(units=25, activation="relu", dropout_rate = 0.2))
 from nano_keras.models import NN
 from nano_keras.layers import Input, Flatten, Dense
 
-model = NN()
-model.add(Input((28, 28, 1)))
-model.add(Flatten())
-model.add(Dense(120, "relu"))
+model = NN() # Creating the model
+model.add(Input((28, 28, 1))) # Adding the input layer with input_shape=(28, 28, 1)
+model.add(Flatten()) # Adding the flatten layer
+model.add(Dense(120, "relu")) # Adding the output layer with 120 neurons and relu activation function
 ```
 
 #### Paramters the layer takes:
@@ -601,9 +645,9 @@ model.add(Dense(120, "relu"))
 from nano_keras.models import NN
 from nano_keras.layers import Input, Reshape
 
-model = NN()
-model.add(Input(25))
-model.add(Reshape(target_shape=(5, 5, 1)))
+model = NN() # Creating the model
+model.add(Input(25)) # Adding the input layer with input_shape of (25,)
+model.add(Reshape(target_shape=(5, 5, 1))) # Adding the Reshape layer with target_shape of (5, 5, 1)
 ```
 
 #### Paramters the layer takes:
@@ -628,10 +672,9 @@ model.add(Reshape(target_shape=(5, 5, 1)))
 from nano_keras.models import NN
 from nano_keras.layers import Input, MaxPool2D
 
-model = NN()
-model = NN()
-model.add(Input(10))
-model.add(MaxPool1D(pool_size=2, strides=2)) # The output is (5,)
+model = NN() # Creating the model
+model.add(Input(10)) # Adding the input layer with input_shape of (10,)
+model.add(MaxPool1D(pool_size=2, strides=2)) # Adding the MaxPool1D layer with pool size of 2 and strides = 2. The output is (5,)
 ```
 
 #### Parameters the layer takes:
@@ -656,9 +699,9 @@ model.add(MaxPool1D(pool_size=2, strides=2)) # The output is (5,)
 from nano_keras.models import NN
 from nano_keras.layers import Input, MaxPool2D
 
-model = NN()
-model.add(Input((28, 28, 1)))
-model.add(MaxPool2D(pool_size=(2, 2) strides=(2, 2))) # Output is (14, 14, 1)
+model = NN() # Creating the model
+model.add(Input((28, 28, 1))) # Adding the input layer with input_shape of (28, 28, 1)
+model.add(MaxPool2D(pool_size=(2, 2) strides=(2, 2))) # Adding MaxPool2D layer with pool_size of (2, 2) and strides of (2, 2). Output is (14, 14, 1)
 ```
 
 #### Parameters the layer takes:
@@ -684,9 +727,9 @@ model.add(MaxPool2D(pool_size=(2, 2) strides=(2, 2))) # Output is (14, 14, 1)
 from nano_keras.models import NN
 from nano_keras.layers import Input, Conv1D
 
-model = NN()
-model.add(Input(28, 1))
-model.add(Conv1D(filters=32, kernel_size=2, strides=2)) # Output is (14, 32)
+model = NN() # Creating the model
+model.add(Input(28, 1)) # Adding the input layer with input_shape of (28, 1)
+model.add(Conv1D(filters=32, kernel_size=2, strides=2)) # Output is (14, 32) # Adding Conv1D layer with 32 filters, kernel_size of 2 and strides = 2.
 ```
 
 #### Parameters the layer takes:
@@ -725,9 +768,9 @@ model.add(Conv1D(filters=32, kernel_size=2, strides=2)) # Output is (14, 32)
 from nano_keras.models import NN
 from nano_keras.layers import Input, Conv2D
 
-model = NN()
-model.add(Input((28, 28, 1)))
-model.add(Conv2D(32, kernel_size=(2, 2), strides=(2, 2))) # Output is (14, 14, 32)
+model = NN() # Creating the model
+model.add(Input((28, 28, 1))) # Adding the input layer with input_shape = (28, 28, 1)
+model.add(Conv2D(32, kernel_size=(2, 2), strides=(2, 2))) # Adding Conv2D layer with 32 filters, kernel_size of (2, 2) and strides = (2, 2). Output is (14, 14, 32)
 ```
 
 #### Parameters the layer takes:
