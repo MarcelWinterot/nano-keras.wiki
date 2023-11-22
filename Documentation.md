@@ -28,27 +28,29 @@
 
 #### Functions available:
 
-##### [__init__](#NN.__init__())
+##### [__init__](#NNinit)
 
-##### [get_weights](#NN.get_weights())
+##### [get_weights](#nnget_weights)
 
-##### [add](#NN.add())
+##### [set_weights](#NNset_weights)
 
-##### [summary](#NN.summary())
+##### [add](#NNadd)
 
-##### [compile](#NN.compile())
+##### [summary](#NNsummary)
 
-##### [feed forward](#NN.feed_forward())
+##### [compile](#NNcompile)
 
-##### [backpropagate](#NN.backpropagate())
+##### [feed forward](#NNfeed_forward)
 
-##### [train](#NN.train())
+##### [backpropagate](#NNbackpropagate)
 
-##### [evaluate](#NN.evaluate())
+##### [train](#NNtrain)
 
-##### [save](#NN.save())
+##### [evaluate](#NNevaluate)
 
-##### [load](#NN.load())
+##### [save](#NNsave)
+
+##### [load](#NNload)
 
 ***
 
@@ -74,7 +76,53 @@ model = NN()
 
 #### NN.get_weights() returns the weights of the model
 
-#### I'll update it later
+#### It does so by looping over each layer and then calling np.copy() on each layer's weights. 
+
+#### We had to use np.copy() as if we simply appended the weights they would change if we did anything to them
+
+#### Usage example:
+
+```py
+from nano_keras.models import NN
+from nano_keras.layers import Input, Dense
+
+model = NN() # Initalizing the NN class with default parameteres
+model.add(Input(5)) # Adding the Input layer with shape of (5,)
+model.add(Dense(1, "relu")) # Adding the output layer
+
+model.compile() # Compiling the model and generating it's weights
+
+weights = model.get_weights() # Calling the NN.get_weights() function and assigning the output to weights parameter
+```
+
+#### The function doesn't take any paramters
+
+***
+
+### NN.set_weights()
+
+#### NN.set_weights() is used to set the weights of the model with the one you desire
+
+#### It loops over the layers and checkf if the layer type has parameters, then tries to set the weights, if it fails to do so it exits the program
+
+#### Usage example:
+
+```py
+from nano_keras.models import NN
+from nano_keras.layers import Input, Dense
+import numpy as np
+
+model = NN() # Initalizing the NN with default paramteres
+model.add(Input(5)) # Adding the input layer
+model.add(Dense(25, "relu")) # Adding the output layer
+
+model.compile() # Compiling the model, which generates the weights
+
+input_weights = np.array([]) # Input layer has no weights so we initalize it with an empty array
+dense_weights = np.random.randn(5, 25) # Dense layer weights shape is: (previous layer output, current layer units)
+
+model.set_weights([input_weights, dense_weights]) # Setting the weights to those values
+```
 
 ***
 
@@ -144,6 +192,41 @@ _________________________________________________________________
 #### Paramteres the function takes:
 
 ##### line_length (int): How long do you want the lines to be. Defaults to 65
+
+***
+
+### NN.compile()
+
+#### Function to compile the model and generate it's weights
+
+#### It takes in the loss_function, optimizer, metrics and the type of weight data and assign them to self variables
+
+#### Later it calls self.generate_weights() to create the weights and biases of the model
+
+#### Usage example:
+
+```py
+from nano_keras.models import NN
+from nano_keras.layers import Input, Dense
+
+model = NN() # Creating the model
+model.add(Input(5)) # Adding the input layer with shape (5,)
+model.add(Dense(5, "relu")) # Adding the first hidden layer with 5 neurons and relu activation function
+model.add(Dense(1 "sigmoid")) # Adding the output layer with 1 neuron and sigmoid activation function
+
+# Compiling the model with mse loss function and NAdam optimizer, also the metrics is the accuracy as we want to see the accuracy during training
+model.compile(loss="mse", optimizer="nadam", metrics="accuracy") 
+```
+
+#### Paramters the function takes:
+
+##### loss (Loss | str): Loss function the model should use, it can be either an initalized class or a name of the loss
+
+##### optimizer (Optimizer | str): Optimizer the model should use to update it's weights and biases. Once again it can be either the Optimizer class instance or the name of the optimizer in the str format.
+
+##### metrics (str): Metrics of the model. For now the only option is accuracy but that might change in the future. If it's set to accuracy, accuracy of the model will be displayed during training
+
+##### weight_data_type (np.float_): Data type of the weights and biases. It can reduce the size and training time of the model if you set it to a lower value. Default is np.float64
 
 ***
 
@@ -221,6 +304,148 @@ new_weights = model.get_weights()
 # Checking if the weights are the same, they aren't meaning they have changed and our backpropagation works
 print(np.array_equal(previous_weights, new_weights))
 ```
+
+***
+
+### NN.train()
+
+#### NN.train() is used to train the model on specified data. It's the equivalent to keras.models.Sequential.fit() function, although without batches
+
+#### It works by having a loop over all the epochs and calling self.backpropagate() on the data, later it calls self.evaluate() and handles the callbacks, finnaly it prints the progres and continues
+
+#### Usage example:
+
+```py
+# For the full code see https://github.com/MarcelWinterot/nano-keras/blob/main/demos/demo1.py
+from nano_keras.models import NN
+from nano_keras.layers import Input, Dense
+from nano_keras.losses import MSE
+from nano_keras.optimizers import NAdam
+from nano_keras.callbacks import EarlyStopping
+
+model = NN() # Initalizing the model
+model.add(Input(5)) # Adding the input layer with shape of (5,)
+model.add(Dense(25, "relu")) # Adding the first hidden layer with 25 neurons and relu activation function
+model.add(Dense(10, "relu")) # Adding the second hidden layer with 10 neurons and relu activation function
+model.add(Dense(5, "relu")) # Adding the third hidden layer with 5 neurons and relu activation function
+model.add(Dense(1, "sigmoid")) # Adding the output layer with 1 neurons and sigmoid activation function
+
+optimizer = NAdam() # Initalizing the optimizer
+loss = MSE() # Initalizing the loss function we'll use
+
+stop = EarlyStopping(5, "val_accuracy", restore_best_weights=True) # Initalizing early stopping callback with patience of 5, which monitors val_accuracy and when the training stops it restores the best weights
+
+model.compile(loss, optimizer, metrics="accuracy") # Compiles the model which generates the weights and assigns the loss and optimizer
+
+model.train(X_train, y_train, 50, verbose=2,
+            validation_data=(X_test, y_test), callbacks=stop) # Calls the train function
+```
+
+#### Paramters the function takes:
+
+##### X (np.ndarray): X dataset on which the model predicts
+
+##### y (np.ndarray): y dataset, which is the correct answer to each prediction the model made
+
+##### epochs (int): How many training loops do we want the model to make
+
+##### callbacks (EarlyStopping): Callbacks the model should use, it's not required and when it's not set we don't use any
+
+##### verbose (int): Controls what we print out during training. 0 - nothing, 1 - only epoch/epochs with accuracy and loss, 2 - all information
+
+##### validation_data (tuple[np.ndarray]): What validation data do you want to use to check val_loss and val_accuracy. It should be (X_validation, y_validation). If it isn't set there will be no validation predictions after each epoch.
+
+***
+
+### NN.evaluate()
+
+#### NN.evaluate function is used to check the model's loss and accuracy on given data
+
+#### It works by using self.feed_forward() on given X data, and then using self.loss_function.compute_loss() on the predicted data and y data.
+
+#### Accuracy is calculated by checking if the predicted data argmax is the same as y data argmax
+
+#### Note that accuracy is only calculated if the metrics has "accuracy" in it
+
+#### Usage example:
+
+```py
+from nano_keras.models import NN
+from nano_keras.layers import Input, Dense
+import numpy as np
+
+model = NN() # Creating the model
+model.add(Input(5)) # Adding the input layer with shape (5,)
+model.add(Dense(5, "relu")) # Adding the output layer with 5 neurons and relu activation function
+
+model.compile(metrics="accuracy") # Compiling the model with default params and accuracy as it's metrics
+
+X = np.random.randn(25, 5) # Creating X dataset
+y = np.random.randn(25, 5) # Creating y dataset
+
+loss, acc = model.evaluate(X, y) # Calling the evaluate function with X and y as it's params, and the rest are default
+```
+
+***
+
+### NN.save()
+
+#### Function to save the models weights and biases to a file
+
+#### It works by getting first the weights and biases of the model, appending them to an array and saving it using np.save()
+
+#### Usage example:
+
+```py
+from nano_keras.models import NN
+from nano_keras.layers import Input, Dense
+
+model = NN()  # Creating the model
+model.add(Input(5))  # Adding the input layer into the model
+# Adding the dense layer with 25 neurons and relu activation function into the model
+model.add(Dense(25, "relu"))
+# Adding the output layer with 5 neurons and relu activation funtcion into the model
+model.add(Dense(5, "relu"))
+
+model.compile()  # Compiling the model with default arguments
+
+model.save("./saved_model")  # Saving the model at ./saved_model path
+```
+
+#### Paramteres the function takes:
+
+##### file_path (str): Path where we want to save the model at. Don't add the file extansion as numpy handles it
+
+***
+
+### NN.load()
+
+#### Function to load and set the models params from a file
+
+#### It works by opening the file and loading the data and then looping over the layers and assigning the parameters to the weights and biases
+
+#### Usage example:
+
+```py
+from nano_keras.models import NN
+from nano_keras.layers import Input, Dense
+
+model = NN()  # Creating the model
+model.add(Input(5))  # Adding the input layer into the model
+# Adding the dense layer with 25 neurons and relu activation function into the model
+model.add(Dense(25, "relu"))
+# Adding the output layer with 5 neurons and relu activation funtcion into the model
+model.add(Dense(5, "relu"))
+
+model.compile()  # Compiling the model with default parameters
+
+# Loading the model paramters and assigning them
+model.load("./saved_model.npy")
+```
+
+#### Paramteres the function takes:
+
+##### file_path (str): The path where we saved the model at, this time you have to add the extension as otherwise it doesn't work
 
 ***
 
