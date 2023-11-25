@@ -1,11 +1,5 @@
 ## Roadmap for the development of nano-keras
 
-### Features left to implement before releasing v1.0.0
-
-#### 1. Optimizing the backpropagation of Conv2D using col2im
-***
-
-
 ### Features I  want in v2.0.0
 
 #### 1. GPU support
