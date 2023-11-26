@@ -10,9 +10,7 @@
 
 #### 4. Layers: LSTM, GRU, MHA, Embedding
 
-#### 5. Callbacks: LearningRateScheduler, CSVLogger
-
-#### 6. Weight initalization strategies: Random uniform, Truncated normal, Zeros, Ones, Xavier uniform, He uniform, Constant, Variance Scalling
+#### 5. Weight initalization strategies: Random uniform, Truncated normal, Zeros, Ones, Xavier uniform, He uniform, Constant, Variance Scalling
 
 
 ***
@@ -31,7 +29,7 @@
 
 #### 5. Regulization techniques: L1, L2, L1L2
 
-#### 6. Callbacks: Early stopping
+#### 6. Callbacks: EarlyStopping, LearningRateScheduler, CSVLogger
 
 #### 7. Weight initialization startegies: Xavier normal, He normal, Random normal
 
