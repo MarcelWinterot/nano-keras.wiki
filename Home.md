@@ -4,4 +4,4 @@
 
 #### [Documentation](https://github.com/MarcelWinterot/nano-keras/wiki/Documentation): Whole documentation of nano-keras filled with notes about each element documented
 
-#### [Roadmap](https://github.com/MarcelWinterot/nano-keras/wiki/Roadmap): Roadmap of nano-keras, so you can see what I've implemented, what I want to implement and what I'm currently working on
+#### [Feature List](https://github.com/MarcelWinterot/nano-keras/wiki/Feature-list): All the features I've implemented into nano-keras with links to their implementations
