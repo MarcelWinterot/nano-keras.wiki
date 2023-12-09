@@ -28,13 +28,13 @@
 
 ### 3. [Dropout](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/Dropout.py)
 
-### 4. [Conv1D](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/Conv.py)
+### 4. [Conv1D/2D](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/Conv.py)
 
-### 5. [Conv2D](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/Conv.py)
+### 5. [MaxPool1D/2D](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/PoolingLayers.py)
 
-### 6. [MaxPool1D](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/MaxPooling.py)
+### 6. [MinPool1D/2D](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/PoolingLayers.py)
 
-### 7. [MaxPool2D](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/MaxPooling.py)
+### 7. [AvgPool1D/2D](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/PoolingLayers.py) 
 
 ### 8. [Flatten](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/Flatten.py)
 
