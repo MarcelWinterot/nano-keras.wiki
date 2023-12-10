@@ -16,6 +16,8 @@
 
 ### [Regulizers](#regulizers-1)
 
+### [Parameter initializers](#parameter-initializers-1)
+
 ## Models
 
 ### 1. [NN](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/models.py) - my version of keras.models.Sequential
@@ -99,3 +101,15 @@
 ### 2. [L2](https://github.com/MarcelWinterot/nano-keras/tree/main/nano_keras/regulizers/L2.py)
 
 ### 3. [L1L2](https://github.com/MarcelWinterot/nano-keras/tree/main/nano_keras/regulizers/L1L2.py)
+
+## Parameter initializers
+
+### 1. [Random Normal/Uniform](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/initializers/RandomInitializers.py)
+
+### 2. [Xavier/Gloriot Normal/Uniform](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/initializers/RandomInitializers.py)
+
+### 3. [He Normal/Uniform](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/initializers/RandomInitializers.py)
+
+### 4. [Ones/Zeros](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/initializers/ConstantInitializer.py)
+
+### 5. [Constant](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/initializers/ConstantInitializer.py)
