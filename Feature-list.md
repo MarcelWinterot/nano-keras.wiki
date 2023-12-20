@@ -44,6 +44,8 @@
 
 ### 10. [LSTM](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/LSTM.py) - In progress
 
+### 11. [GRU](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/GRU.py) - In progress
+
 ## Activation functions
 
 ### 1. [Sigmoid](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/activations/Sigmoid.py)
