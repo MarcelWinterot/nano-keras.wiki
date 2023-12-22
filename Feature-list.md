@@ -42,9 +42,11 @@
 
 ### 9. [Reshape](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/Reshape.py)
 
-### 10. [LSTM](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/LSTM.py) - In progress
+### 10. [LSTM](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/LSTM.py)
 
-### 11. [GRU](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/GRU.py) - In progress
+### 11. [GRU](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/GRU.py)
+
+### 12. [Embedding](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/Embedding.py) - In development
 
 ## Activation functions
 
