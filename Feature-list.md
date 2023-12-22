@@ -46,7 +46,7 @@
 
 ### 11. [GRU](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/GRU.py)
 
-### 12. [Embedding](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/Embedding.py) - In development
+### 12. [Embedding](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/Embedding.py)
 
 ## Activation functions
 
