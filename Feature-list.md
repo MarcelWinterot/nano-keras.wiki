@@ -90,6 +90,12 @@
 
 ### 6. [RMSProp](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/optimizers/RMSProp.py)
 
+### 7. [Adafactor](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/optimizers/Adafactor.py)
+
+### 8. [AdaMax](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/optimizers/AdaMax.py)
+
+### 9. [AdamW](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/optimizers/AdamW.py)
+
 ## Callbacks
 
 ### 1. [EarlyStopping](https://github.com/MarcelWinterot/nano-keras/tree/main/nano_keras/callbacks/EarlyStopping.py)
