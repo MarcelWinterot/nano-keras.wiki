@@ -48,6 +48,8 @@
 
 ### 12. [Embedding](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/Embedding.py)
 
+### 13. [MultiHeadAttention](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/MultiHeadAttention.py) - IN PROGRESS
+
 ## Activation functions
 
 ### 1. [Sigmoid](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/activations/Sigmoid.py)
