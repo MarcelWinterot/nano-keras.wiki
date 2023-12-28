@@ -48,7 +48,7 @@
 
 ### 12. [Embedding](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/Embedding.py)
 
-### 13. [MultiHeadAttention](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/MultiHeadAttention.py) - IN PROGRESS
+### 13. [MultiHeadAttention](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/layers/MultiHeadAttention.py)
 
 ## Activation functions
 
@@ -97,6 +97,8 @@
 ### 8. [AdaMax](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/optimizers/AdaMax.py)
 
 ### 9. [AdamW](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/optimizers/AdamW.py)
+
+### 10. [Ftrl](https://github.com/MarcelWinterot/nano-keras/blob/main/nano_keras/optimizers/Ftrl.py)
 
 ## Callbacks
 
